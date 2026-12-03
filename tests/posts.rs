@@ -5,11 +5,7 @@ use laravel::testing::prelude::*;
 async fn guests_can_view_published_posts_but_not_drafts(app: Application) -> laravel::Result<()> {
     let author = User::factory().create().await?;
     let published = Post::factory().for_(Post::user, &author).create().await?;
-    let draft = Post::factory()
-        .for_(Post::user, &author)
-        .draft()
-        .create()
-        .await?;
+    let draft = Post::factory().for_(Post::user, &author).draft().create().await?;
 
     app.get("/posts")
         .await
@@ -23,17 +19,13 @@ async fn guests_can_view_published_posts_but_not_drafts(app: Application) -> lar
         .assert_inertia()
         .component("Posts/Show");
 
-    app.get(&format!("/posts/{}", draft.id))
-        .await
-        .assert_not_found();
+    app.get(&format!("/posts/{}", draft.id)).await.assert_not_found();
 
     Ok(())
 }
 
 #[laravel::test]
-async fn authenticated_users_can_create_update_and_delete_posts(
-    app: Application,
-) -> laravel::Result<()> {
+async fn authenticated_users_can_create_update_and_delete_posts(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
     app.post("/posts")
@@ -85,8 +77,7 @@ async fn authenticated_users_can_create_update_and_delete_posts(
         .await
         .assert_redirect_to("/dashboard");
 
-    app.assert_database_missing("posts", json!({ "id": post.id }))
-        .await;
+    app.assert_database_missing("posts", json!({ "id": post.id })).await;
 
     Ok(())
 }
@@ -128,4 +119,3 @@ async fn post_creation_validates_required_fields(app: Application) -> laravel::R
 
     Ok(())
 }
-

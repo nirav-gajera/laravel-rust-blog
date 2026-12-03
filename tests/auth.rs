@@ -9,9 +9,7 @@ async fn guests_are_redirected_from_dashboard_to_login(app: Application) -> lara
 }
 
 #[laravel::test]
-async fn users_can_register_and_are_redirected_to_dashboard(
-    app: Application,
-) -> laravel::Result<()> {
+async fn users_can_register_and_are_redirected_to_dashboard(app: Application) -> laravel::Result<()> {
     app.post("/register")
         .form([
             ("name", "Alice Example"),
@@ -43,10 +41,7 @@ async fn users_can_login_and_logout(app: Application) -> laravel::Result<()> {
         .await
         .assert_redirect_to("/dashboard");
 
-    app.post("/logout")
-        .acting_as(&user)
-        .await
-        .assert_redirect_to("/");
+    app.post("/logout").acting_as(&user).await.assert_redirect_to("/");
 
     Ok(())
 }
@@ -62,4 +57,3 @@ async fn login_fails_with_invalid_password(app: Application) -> laravel::Result<
 
     Ok(())
 }
-

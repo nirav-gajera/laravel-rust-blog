@@ -112,10 +112,7 @@ pub async fn update(
     Ok(redirect!(show, &post))
 }
 
-pub async fn destroy(
-    Authenticated(user): Authenticated<User>,
-    post: Post,
-) -> laravel::Result<Redirect> {
+pub async fn destroy(Authenticated(user): Authenticated<User>, post: Post) -> laravel::Result<Redirect> {
     user.authorize(PostPolicy::delete, &post).await?;
 
     post.delete().await?;
