@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+:root {
+    --bg-app: #faf7f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3ede2;
+    --border-subtle: #e7dfd3;
+    --text-primary: #1c1917;
+    --text-secondary: #44403c;
+    --accent: #b45309;
+}
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+}
+
+html,
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    color-scheme: light;
+}
