@@ -13,13 +13,13 @@ async fn guests_can_view_published_posts_but_not_drafts(app: Application) -> lar
         .assert_inertia()
         .component("Posts/Index");
 
-    app.get(&format!("/posts/{}", published.id))
+    app.get(format!("/posts/{}", published.id))
         .await
         .assert_ok()
         .assert_inertia()
         .component("Posts/Show");
 
-    app.get(&format!("/posts/{}", draft.id)).await.assert_not_found();
+    app.get(format!("/posts/{}", draft.id)).await.assert_not_found();
 
     Ok(())
 }
@@ -53,7 +53,7 @@ async fn authenticated_users_can_create_update_and_delete_posts(app: Application
         .await?
         .expect("post should exist");
 
-    app.put(&format!("/posts/{}", post.id))
+    app.put(format!("/posts/{}", post.id))
         .acting_as(&user)
         .form([
             ("title", "Updated Title"),
@@ -61,7 +61,7 @@ async fn authenticated_users_can_create_update_and_delete_posts(app: Application
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to(&format!("/posts/{}", post.id));
+        .assert_redirect_to(format!("/posts/{}", post.id));
 
     app.assert_database_has(
         "posts",
@@ -72,7 +72,7 @@ async fn authenticated_users_can_create_update_and_delete_posts(app: Application
     )
     .await;
 
-    app.delete(&format!("/posts/{}", post.id))
+    app.delete(format!("/posts/{}", post.id))
         .acting_as(&user)
         .await
         .assert_redirect_to("/dashboard");
@@ -88,18 +88,18 @@ async fn users_cannot_modify_another_users_post(app: Application) -> laravel::Re
     let other = User::factory().create().await?;
     let post = Post::factory().for_(Post::user, &owner).create().await?;
 
-    app.get(&format!("/posts/{}/edit", post.id))
+    app.get(format!("/posts/{}/edit", post.id))
         .acting_as(&other)
         .await
         .assert_forbidden();
 
-    app.put(&format!("/posts/{}", post.id))
+    app.put(format!("/posts/{}", post.id))
         .acting_as(&other)
         .form([("title", "Hijacked"), ("body", "Nope")])
         .await
         .assert_forbidden();
 
-    app.delete(&format!("/posts/{}", post.id))
+    app.delete(format!("/posts/{}", post.id))
         .acting_as(&other)
         .await
         .assert_forbidden();
