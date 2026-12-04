@@ -1,0 +1,4 @@
+# Keep Rust as the primary repository language on GitHub.
+resources/js/** linguist-detectable=false
+vite.config.ts linguist-detectable=false
+

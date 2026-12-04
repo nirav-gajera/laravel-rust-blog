@@ -26,7 +26,7 @@ Install these tools before cloning or building the project:
 
 1. **Clone the repository** and enter the project folder:
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/nirav-gajera/laravel-rust-demo.git
    cd laravel-rust-demo
    ```
 2. **Install frontend dependencies**:
