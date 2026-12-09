@@ -34,7 +34,7 @@ export default function Dashboard({ posts, stats }: DashboardProps) {
         >
             {posts.length === 0 ? (
                 <div
-                    className={`rounded-[12px] border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center`}
+                    className={`rounded-xl border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center`}
                 >
                     <p className={theme.typography.cardTitle}>Your writing desk is empty</p>
                     <p className={`mt-1.5 ${theme.typography.body}`}>
@@ -57,7 +57,7 @@ export default function Dashboard({ posts, stats }: DashboardProps) {
                                 <div className="flex flex-wrap items-center gap-2.5">
                                     <Link
                                         href={`/posts/${post.id}`}
-                                        className="font-serif text-[20px] leading-snug text-[#1C1917] hover:text-[#92400E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-[4px]"
+                                        className="font-serif text-[20px] leading-snug text-[#1C1917] hover:text-[#92400E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-sm"
                                     >
                                         {post.title}
                                     </Link>

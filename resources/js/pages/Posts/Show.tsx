@@ -145,7 +145,7 @@ export default function Show({ post, comments, canEdit }: ShowProps) {
                     </div>
                 ) : (
                     <div
-                        className={`mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[12px] border ${theme.colors.borderSubtle} ${theme.colors.bgSubtle}/60 px-5 py-4`}
+                        className={`mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border ${theme.colors.borderSubtle} ${theme.colors.bgSubtle}/60 px-5 py-4`}
                     >
                         <div>
                             <p className="text-[14px] font-semibold text-[#1C1917]">Join the conversation</p>
@@ -166,7 +166,7 @@ export default function Show({ post, comments, canEdit }: ShowProps) {
 
                 {comments.length === 0 ? (
                     <div
-                        className={`rounded-[12px] border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/30 p-8 text-center ${theme.typography.body}`}
+                        className={`rounded-xl border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/30 p-8 text-center ${theme.typography.body}`}
                     >
                         No comments yet. Be the first to share your thoughts.
                     </div>

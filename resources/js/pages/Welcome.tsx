@@ -38,7 +38,7 @@ export default function Welcome({ laravelVersion, recentPosts }: WelcomeProps) {
                 </h1>
 
                 {user ? (
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-amber-200 bg-amber-50/70 px-5 py-4">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50/70 px-5 py-4">
                         <div>
                             <p className="text-[14px] font-semibold text-[#1C1917]">Signed in as {user.name}</p>
                             <p className="text-[13px] text-[#57534E]">
@@ -83,7 +83,7 @@ export default function Welcome({ laravelVersion, recentPosts }: WelcomeProps) {
 
                 {!featured ? (
                     <div
-                        className={`rounded-[12px] border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center`}
+                        className={`rounded-xl border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center`}
                     >
                         <p className={theme.typography.cardTitle}>No articles published yet</p>
                         <p className={`mt-1.5 ${theme.typography.body}`}>

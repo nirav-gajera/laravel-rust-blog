@@ -32,7 +32,7 @@ export default function Index({ posts, filters }: IndexProps) {
 
             {posts.length === 0 ? (
                 <div
-                    className={`rounded-[12px] border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center ${theme.typography.body}`}
+                    className={`rounded-xl border border-dashed ${theme.colors.borderStrong} ${theme.colors.bgSubtle}/40 p-10 text-center ${theme.typography.body}`}
                 >
                     No published articles match your search.
                 </div>

@@ -40,7 +40,7 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
                     <div className="flex items-center gap-6">
                         <Link
                             href="/"
-                            className="flex items-center gap-2.5 rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+                            className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
                         >
                             <span className={theme.controls.brandBadge}>LR</span>
                             <span className="font-serif text-[20px] tracking-[-0.01em] text-[#1C1917]">
@@ -90,7 +90,7 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
                                     className="hidden items-center gap-2 rounded-full border border-[#E7DFD3] bg-white py-1 pl-1 pr-3 text-[13px] font-medium text-[#292524] transition hover:border-[#C28E5C] sm:inline-flex"
                                 >
                                     <span className={theme.controls.avatar}>{user.name.slice(0, 1).toUpperCase()}</span>
-                                    <span className="max-w-[120px] truncate">{user.name}</span>
+                                    <span className="max-w-30 truncate">{user.name}</span>
                                 </Link>
                                 <button type="button" onClick={handleLogout} className={theme.controls.buttonGhost}>
                                     Sign out
@@ -113,7 +113,7 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
             <main className={`mx-auto w-full ${narrow ? 'max-w-3xl' : 'max-w-5xl'} flex-1 ${theme.spacing.pagePad}`}>
                 {banner && (
                     <div
-                        className={`mb-6 flex items-center justify-between rounded-[8px] border ${theme.colors.successBorder} ${theme.colors.successBg} px-4 py-3 text-[13px] font-medium ${theme.colors.successText}`}
+                        className={`mb-6 flex items-center justify-between rounded-lg border ${theme.colors.successBorder} ${theme.colors.successBg} px-4 py-3 text-[13px] font-medium ${theme.colors.successText}`}
                     >
                         <span>{banner}</span>
                     </div>
