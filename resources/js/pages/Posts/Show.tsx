@@ -54,7 +54,9 @@ export default function Show({ post, comments, canEdit }: ShowProps) {
                 <header className={`border-b ${theme.colors.borderSubtle} pb-6`}>
                     <div className="flex flex-wrap items-center gap-2.5 text-[12px] text-[#78716C] justify-between">
                         <span>{readingMinutes(post.body)} min read</span>
-                        <span className={theme.typography.mono} title={post.created_at}>{formatDateTime(post.created_at)}</span>
+                        <span className={theme.typography.mono} title={post.created_at}>
+                            {formatDateTime(post.created_at)}
+                        </span>
                         {!post.published && (
                             <span
                                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${theme.colors.warningBorder} ${theme.colors.warningBg} ${theme.colors.warningText}`}

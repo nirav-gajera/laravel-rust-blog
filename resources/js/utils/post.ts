@@ -15,4 +15,3 @@ export function formatDateTime(iso: string): string {
         minute: '2-digit',
     }).format(date);
 }
-

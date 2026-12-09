@@ -50,4 +50,3 @@ pub async fn destroy(
 
     Ok(redirect!(posts::show, &post))
 }
-

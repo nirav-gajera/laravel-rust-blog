@@ -46,7 +46,9 @@ export default function Index({ posts, filters }: IndexProps) {
                         >
                             <div className="flex items-center justify-between text-[12px] text-[#78716C]">
                                 <span>{readingMinutes(post.body)} min read</span>
-                                <span className={theme.typography.mono} title={post.created_at}>{formatDateTime(post.created_at)}</span>
+                                <span className={theme.typography.mono} title={post.created_at}>
+                                    {formatDateTime(post.created_at)}
+                                </span>
                             </div>
                             <h2 className={`mt-2 ${theme.typography.cardTitle} transition group-hover:text-[#92400E]`}>
                                 {post.title}
