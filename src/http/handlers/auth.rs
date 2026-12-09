@@ -9,6 +9,11 @@ use laravel::validation::ValidRequest;
 use crate::http::handlers::dashboard;
 use crate::models::User;
 
+#[laravel::query]
+pub struct AuthQuery {
+    pub redirect: Option<String>,
+}
+
 #[laravel::input]
 #[validate(anyone)]
 pub struct Login {
@@ -19,6 +24,7 @@ pub struct Login {
     pub password: Password,
     #[serde(default)]
     pub remember: bool,
+    pub redirect: Option<String>,
 }
 
 #[laravel::input]
@@ -31,11 +37,21 @@ pub struct Register {
     pub email: String,
     #[validate(required, password, confirmed)]
     pub password: Password,
+    pub redirect: Option<String>,
+}
+
+fn safe_redirect(target: Option<&str>) -> Option<&str> {
+    target.filter(|path| path.starts_with('/') && !path.starts_with("//"))
 }
 
 #[laravel::auth::page(login)]
-pub async fn show_login() -> Page {
-    inertia::render("Auth/Login", props! {})
+pub async fn show_login(Query(query): Query<AuthQuery>) -> Page {
+    inertia::render(
+        "Auth/Login",
+        props! {
+            redirect => safe_redirect(query.redirect.as_deref()),
+        },
+    )
 }
 
 pub async fn login(auth: Auth<User>, login: ValidRequest<Login>) -> laravel::Result<Redirect> {
@@ -56,11 +72,20 @@ pub async fn login(auth: Auth<User>, login: ValidRequest<Login>) -> laravel::Res
     rate_limit::clear(&key).await?;
     inertia::flash("toast", "Welcome back!")?;
 
+    if let Some(target) = safe_redirect(login.redirect.as_deref()) {
+        return Ok(Redirect::to(target));
+    }
+
     Ok(Redirect::intended(dashboard::show, ()))
 }
 
-pub async fn show_register() -> Page {
-    inertia::render("Auth/Register", props! {})
+pub async fn show_register(Query(query): Query<AuthQuery>) -> Page {
+    inertia::render(
+        "Auth/Register",
+        props! {
+            redirect => safe_redirect(query.redirect.as_deref()),
+        },
+    )
 }
 
 pub async fn register(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel::Result<Redirect> {
@@ -74,7 +99,11 @@ pub async fn register(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel
     auth.login(&user).await?;
     inertia::flash("toast", "Account created!")?;
 
-    Ok(redirect!(dashboard::show))
+    if let Some(target) = safe_redirect(form.redirect.as_deref()) {
+        return Ok(Redirect::to(target));
+    }
+
+    Ok(Redirect::intended(dashboard::show, ()))
 }
 
 pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {

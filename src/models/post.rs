@@ -1,8 +1,8 @@
 use laravel::auth::policy;
-use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::User;
+use crate::models::{Comment, User};
 
 #[model]
 pub struct Post {
@@ -17,6 +17,8 @@ pub struct Post {
 
     #[belongs_to]
     pub user: BelongsTo<User>,
+    #[has_many]
+    pub comments: HasMany<Comment>,
 }
 
 pub struct PostPolicy;

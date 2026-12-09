@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, dashboard, posts, welcome};
+use crate::http::handlers::{auth, dashboard, post_comments, posts, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -24,6 +24,8 @@ pub fn routes(route: &mut Router) {
         route.put("/posts/{post}", posts::update);
         route.patch("/posts/{post}", posts::update);
         route.delete("/posts/{post}", posts::destroy);
+        route.post("/posts/{post}/comments", post_comments::store);
+        route.delete("/posts/{post}/comments/{comment}", post_comments::destroy);
     });
 
     route.get("/posts/{post}", posts::show);

@@ -4,7 +4,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use crate::http::handlers::dashboard;
-use crate::models::{Post, PostPolicy, User};
+use crate::models::{Comment, Post, PostPolicy, User};
 
 #[laravel::query]
 pub struct PostFilters {
@@ -82,12 +82,19 @@ pub async fn show(mut post: Post, auth: Auth<User>) -> laravel::Result<Page> {
     }
 
     post.load(Post::user).await?;
+    let comments = Comment::query()
+        .with(Comment::user)
+        .filter(Comment::post_id.eq(post.id))
+        .order_by(Comment::id.asc())
+        .get()
+        .await?;
     let can_edit = viewer_id == Some(post.user_id);
 
     Ok(inertia::render(
         "Posts/Show",
         props! {
             post => post,
+            comments => comments,
             canEdit => can_edit,
         },
     ))

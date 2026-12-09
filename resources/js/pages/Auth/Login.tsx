@@ -3,14 +3,21 @@ import { Form, Link } from '@inertiajs/react';
 import AuthLayout from '../../layouts/AuthLayout';
 import { useTheme } from '../../theme';
 
-export default function Login() {
+interface LoginProps {
+    redirect?: string | null;
+}
+
+export default function Login({ redirect }: LoginProps) {
     const theme = useTheme();
+    const registerHref = redirect ? `/register?redirect=${encodeURIComponent(redirect)}` : '/register';
 
     return (
         <AuthLayout title="Welcome back" subtitle="Sign in to write and manage your stories.">
             <Form action="/login" method="post" className="flex flex-col gap-4">
                 {({ errors, processing }) => (
                     <>
+                        {redirect && <input type="hidden" name="redirect" value={redirect} />}
+
                         <div>
                             <label htmlFor="email" className={theme.typography.label}>
                                 Email
@@ -63,7 +70,7 @@ export default function Login() {
 
                         <p className={`text-center text-[13px] ${theme.colors.textMuted}`}>
                             New to the journal?{' '}
-                            <Link href="/register" className={theme.controls.link}>
+                            <Link href={registerHref} className={theme.controls.link}>
                                 Create an account
                             </Link>
                         </p>

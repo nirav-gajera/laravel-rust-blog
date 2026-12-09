@@ -3,17 +3,13 @@ import { Form, Link } from '@inertiajs/react';
 import AppLayout from '../../layouts/AppLayout';
 import { useTheme } from '../../theme';
 import type { Post } from '../../types';
+import { formatDateTime, readingMinutes } from '../../utils/post';
 
 interface IndexProps {
     posts: Post[];
     filters: {
         search: string;
     };
-}
-
-function readingMinutes(body: string): number {
-    const words = body.trim().split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.ceil(words / 200));
 }
 
 export default function Index({ posts, filters }: IndexProps) {
@@ -50,7 +46,7 @@ export default function Index({ posts, filters }: IndexProps) {
                         >
                             <div className="flex items-center justify-between text-[12px] text-[#78716C]">
                                 <span>{readingMinutes(post.body)} min read</span>
-                                <span className={theme.typography.mono}>#{post.id}</span>
+                                <span className={theme.typography.mono} title={post.created_at}>{formatDateTime(post.created_at)}</span>
                             </div>
                             <h2 className={`mt-2 ${theme.typography.cardTitle} transition group-hover:text-[#92400E]`}>
                                 {post.title}
