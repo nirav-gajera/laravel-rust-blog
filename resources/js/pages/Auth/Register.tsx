@@ -3,14 +3,21 @@ import { Form, Link } from '@inertiajs/react';
 import AuthLayout from '../../layouts/AuthLayout';
 import { useTheme } from '../../theme';
 
-export default function Register() {
+interface RegisterProps {
+    redirect?: string | null;
+}
+
+export default function Register({ redirect }: RegisterProps) {
     const theme = useTheme();
+    const loginHref = redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : '/login';
 
     return (
         <AuthLayout title="Start writing" subtitle="Create your author account to publish articles.">
             <Form action="/register" method="post" className="flex flex-col gap-4">
                 {({ errors, processing }) => (
                     <>
+                        {redirect && <input type="hidden" name="redirect" value={redirect} />}
+
                         <div>
                             <label htmlFor="name" className={theme.typography.label}>
                                 Name
@@ -87,7 +94,7 @@ export default function Register() {
 
                         <p className={`text-center text-[13px] ${theme.colors.textMuted}`}>
                             Already have an account?{' '}
-                            <Link href="/login" className={theme.controls.link}>
+                            <Link href={loginHref} className={theme.controls.link}>
                                 Sign in
                             </Link>
                         </p>

@@ -3,7 +3,7 @@ use laravel::hash::PasswordHash;
 use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::Post;
+use crate::models::{Comment, Post};
 
 #[model]
 #[derive(Authenticatable)]
@@ -21,6 +21,8 @@ pub struct User {
 
     #[has_many]
     pub posts: HasMany<Post>,
+    #[has_many]
+    pub comments: HasMany<Comment>,
 }
 
 #[factory(User)]
