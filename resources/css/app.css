@@ -29,3 +29,125 @@ body {
     color: var(--text-primary);
     color-scheme: light;
 }
+
+.rich-editor {
+    overflow: hidden;
+    border: 1px solid #d6cbb9;
+    border-radius: 0.5rem;
+    background: white;
+}
+
+.rich-editor-tabs,
+.rich-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    border-bottom: 1px solid #e7dfd3;
+    padding: 0.5rem;
+}
+
+.rich-editor-tabs button,
+.editor-button {
+    border-radius: 0.35rem;
+    padding: 0.35rem 0.55rem;
+    color: #57534e;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.rich-editor-tabs button:hover,
+.rich-editor-tabs button.active,
+.editor-button:hover,
+.editor-button-active {
+    background: #f3ede2;
+    color: #92400e;
+}
+
+.rich-editor-content .tiptap,
+.rich-editor-source {
+    min-height: 15rem;
+    padding: 0.9rem;
+    outline: none;
+}
+
+.rich-editor-source {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    border: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+}
+
+.rich-editor-content .tiptap > * + *,
+.post-content > * + * {
+    margin-top: 1rem;
+}
+.rich-editor-content .tiptap h1,
+.post-content h1 {
+    font: 700 1.8rem/1.2 var(--font-serif);
+}
+.rich-editor-content .tiptap h2,
+.post-content h2 {
+    font: 700 1.45rem/1.25 var(--font-serif);
+}
+.rich-editor-content .tiptap ul,
+.post-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+}
+.rich-editor-content .tiptap ol,
+.post-content ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+}
+.rich-editor-content .tiptap blockquote,
+.post-content blockquote {
+    border-left: 3px solid #d6cbb9;
+    padding-left: 1rem;
+    color: #78716c;
+}
+.rich-editor-content .tiptap img,
+.post-content img {
+    max-width: 100%;
+    border-radius: 0.5rem;
+}
+.rich-editor-content .tiptap video,
+.post-content video,
+.post-content iframe,
+.rich-editor-content .tiptap audio,
+.post-content audio {
+    max-width: 100%;
+    border-radius: 0.5rem;
+}
+.rich-editor-content .tiptap table,
+.post-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.rich-editor-content .tiptap th,
+.rich-editor-content .tiptap td,
+.post-content th,
+.post-content td {
+    border: 1px solid #d6cbb9;
+    padding: 0.5rem;
+    text-align: left;
+}
+.rich-editor-help {
+    border-top: 1px solid #e7dfd3;
+    padding: 0.45rem 0.75rem;
+    color: #78716c;
+    font-size: 0.7rem;
+}
+
+.post-preview {
+    max-height: 10rem;
+    overflow: hidden;
+}
+
+.post-preview img,
+.post-preview video,
+.post-preview iframe {
+    max-height: 8rem;
+    object-fit: cover;
+}

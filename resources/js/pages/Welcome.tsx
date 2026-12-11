@@ -3,15 +3,12 @@ import { Link, usePage } from '@inertiajs/react';
 import AppLayout from '../layouts/AppLayout';
 import { useTheme } from '../theme';
 import type { Post, SharedProps } from '../types';
+import PostBody from '../components/PostBody';
+import { readingMinutes } from '../utils/post';
 
 interface WelcomeProps {
     laravelVersion: string;
     recentPosts: Post[];
-}
-
-function readingMinutes(body: string): number {
-    const words = body.trim().split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.ceil(words / 200));
 }
 
 export default function Welcome({ laravelVersion, recentPosts }: WelcomeProps) {
@@ -111,7 +108,10 @@ export default function Welcome({ laravelVersion, recentPosts }: WelcomeProps) {
                             <h2 className="mt-3 font-serif text-[28px] leading-[1.2] text-[#1C1917] transition group-hover:text-[#92400E] sm:text-[34px]">
                                 {featured.title}
                             </h2>
-                            <p className={`mt-3 line-clamp-3 max-w-3xl ${theme.typography.body}`}>{featured.body}</p>
+                            <PostBody
+                                html={featured.body}
+                                className={`post-preview mt-3 max-w-3xl ${theme.typography.body}`}
+                            />
                             <div className="mt-5 flex items-center gap-2.5">
                                 <span className={theme.controls.avatar}>
                                     {(featured.user?.name ?? 'U').slice(0, 1).toUpperCase()}
@@ -140,7 +140,10 @@ export default function Welcome({ laravelVersion, recentPosts }: WelcomeProps) {
                                             >
                                                 {post.title}
                                             </h3>
-                                            <p className={`mt-2 line-clamp-2 ${theme.typography.body}`}>{post.body}</p>
+                                            <PostBody
+                                                html={post.body}
+                                                className={`post-preview mt-2 ${theme.typography.body}`}
+                                            />
                                         </div>
                                         <p className="mt-4 text-[12px] font-medium text-[#57534E]">
                                             By {post.user?.name ?? 'Unknown'}

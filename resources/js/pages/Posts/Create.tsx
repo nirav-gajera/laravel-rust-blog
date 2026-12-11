@@ -2,6 +2,7 @@ import { Form, Link } from '@inertiajs/react';
 
 import AppLayout from '../../layouts/AppLayout';
 import { useTheme } from '../../theme';
+import RichTextEditor from '../../components/RichTextEditor';
 
 export default function Create() {
     const theme = useTheme();
@@ -20,7 +21,6 @@ export default function Create() {
                                     id="title"
                                     name="title"
                                     type="text"
-                                    required
                                     autoFocus
                                     placeholder="Give your story a compelling title..."
                                     className={`mt-1.5 ${theme.controls.input} font-serif text-[20px]`}
@@ -34,14 +34,7 @@ export default function Create() {
                                 <label htmlFor="body" className={theme.typography.label}>
                                     Story
                                 </label>
-                                <textarea
-                                    id="body"
-                                    name="body"
-                                    rows={10}
-                                    required
-                                    placeholder="Tell your story..."
-                                    className={`mt-1.5 ${theme.controls.input} leading-[24px]`}
-                                />
+                                <RichTextEditor name="body" required className="mt-1.5" />
                                 {errors.body && (
                                     <p className={`mt-1.5 text-[12px] ${theme.colors.dangerText}`}>{errors.body}</p>
                                 )}

@@ -4,6 +4,7 @@ import AppLayout from '../../layouts/AppLayout';
 import { useTheme } from '../../theme';
 import type { Post } from '../../types';
 import { formatDateTime, readingMinutes } from '../../utils/post';
+import PostBody from '../../components/PostBody';
 
 interface IndexProps {
     posts: Post[];
@@ -53,7 +54,7 @@ export default function Index({ posts, filters }: IndexProps) {
                             <h2 className={`mt-2 ${theme.typography.cardTitle} transition group-hover:text-[#92400E]`}>
                                 {post.title}
                             </h2>
-                            <p className={`mt-2 line-clamp-2 ${theme.typography.body}`}>{post.body}</p>
+                            <PostBody html={post.body} className={`post-preview mt-2 ${theme.typography.body}`} />
                             <div className="mt-4 flex items-center gap-2">
                                 <span className={theme.controls.avatar}>
                                     {(post.user?.name ?? 'U').slice(0, 1).toUpperCase()}

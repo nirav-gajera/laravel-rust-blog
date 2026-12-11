@@ -4,6 +4,7 @@ import AppLayout from '../../layouts/AppLayout';
 import { useTheme } from '../../theme';
 import type { Comment, Post, SharedProps } from '../../types';
 import { formatDateTime, readingMinutes } from '../../utils/post';
+import PostBody from '../../components/PostBody';
 
 interface ShowProps {
     post: Post;
@@ -79,7 +80,7 @@ export default function Show({ post, comments, canEdit }: ShowProps) {
                     </div>
                 </header>
 
-                <div className={`mt-8 whitespace-pre-wrap ${theme.typography.prose}`}>{post.body}</div>
+                <PostBody html={post.body} className={`mt-8 ${theme.typography.prose}`} />
             </article>
 
             {/* Comments section */}

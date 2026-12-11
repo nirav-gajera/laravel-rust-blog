@@ -9,6 +9,7 @@ A full-stack learning demo built with **Laravel for Rust**, **Inertia v3**, **Re
 - **Authentication**: Register, log in (with rate limiting & remember me), log out, and guest/auth route protection (`src/http/handlers/auth.rs`).
 - **Home & Dashboard**: Public home feed (`src/http/handlers/welcome.rs`) and authenticated user dashboard with post stats (`src/http/handlers/dashboard.rs`).
 - **Post CRUD & Policies**: Create, read, search, edit, and delete posts (`src/http/handlers/posts.rs`) protected by `PostPolicy` (`src/models/post.rs`) so only owners can edit or delete their posts and drafts stay private.
+- **Rich post editor**: Posts use the open-source MIT-licensed Tiptap editor with headings, emphasis, lists, links, tables, image/video embeds, local media attachments, Markdown input, and an HTML source view. Post bodies are stored as sanitized HTML and rendered as HTML in the reader view so formatting and media are preserved.
 - **Post Comments**: Guests and signed-in users can view comments (with timestamps) on published posts; only authenticated users can add comments (`src/http/handlers/post_comments.rs`), with guests prompted to sign in or register and returned to the post. Comment deletion is protected by `CommentPolicy` (`src/models/comment.rs`).
 - **Inertia + React Frontend**: Typed React pages under `resources/js/pages/` with shared layout (`resources/js/layouts/AppLayout.tsx`) and flash toast notifications.
 - **Feature Tests**: HTTP integration tests in `tests/auth.rs`, `tests/posts.rs`, `tests/comments.rs`, and `tests/welcome.rs`.
@@ -71,6 +72,10 @@ npm run types:check      # TypeScript typecheck
 npm run check:fix        # Format and lint frontend
 npm run build            # Build production assets
 ```
+
+## Post body format
+
+The post composer in `resources/js/components/RichTextEditor.tsx` has Visual, Markdown, and HTML modes. Visual editing is powered by [Tiptap](https://tiptap.dev/), an open-source editor built on ProseMirror. Markdown and HTML source are converted to sanitized HTML before the form is submitted; the shared `resources/js/components/PostBody.tsx` renderer sanitizes and renders that HTML consistently on the home page, dashboard, article listing, and article detail page, including tables, links, images, videos, and YouTube embeds. Local image/video attachments are embedded as data URLs, so no separate upload service is required for this demo.
 
 ## Screenshots
 

@@ -3,6 +3,7 @@ import { Link, router } from '@inertiajs/react';
 import AppLayout from '../layouts/AppLayout';
 import { useTheme } from '../theme';
 import type { Post } from '../types';
+import PostBody from '../components/PostBody';
 
 interface DashboardProps {
     posts: Post[];
@@ -71,7 +72,7 @@ export default function Dashboard({ posts, stats }: DashboardProps) {
                                         {post.published ? 'Published' : 'Draft'}
                                     </span>
                                 </div>
-                                <p className={`mt-1.5 line-clamp-2 ${theme.typography.body}`}>{post.body}</p>
+                                <PostBody html={post.body} className={`post-preview mt-1.5 ${theme.typography.body}`} />
                             </div>
 
                             <div className="flex shrink-0 items-center gap-2">

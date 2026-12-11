@@ -3,6 +3,7 @@ import { Form, Link } from '@inertiajs/react';
 import AppLayout from '../../layouts/AppLayout';
 import { useTheme } from '../../theme';
 import type { Post } from '../../types';
+import RichTextEditor from '../../components/RichTextEditor';
 
 interface EditProps {
     post: Post;
@@ -25,7 +26,6 @@ export default function Edit({ post }: EditProps) {
                                     id="title"
                                     name="title"
                                     type="text"
-                                    required
                                     defaultValue={post.title}
                                     className={`mt-1.5 ${theme.controls.input} font-serif text-[20px]`}
                                 />
@@ -38,14 +38,7 @@ export default function Edit({ post }: EditProps) {
                                 <label htmlFor="body" className={theme.typography.label}>
                                     Story
                                 </label>
-                                <textarea
-                                    id="body"
-                                    name="body"
-                                    rows={10}
-                                    required
-                                    defaultValue={post.body}
-                                    className={`mt-1.5 ${theme.controls.input} leading-[24px]`}
-                                />
+                                <RichTextEditor name="body" initialValue={post.body} required className="mt-1.5" />
                                 {errors.body && (
                                     <p className={`mt-1.5 text-[12px] ${theme.colors.dangerText}`}>{errors.body}</p>
                                 )}
