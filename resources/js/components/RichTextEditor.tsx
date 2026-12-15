@@ -184,7 +184,9 @@ export default function RichTextEditor({
             const xsrfCookie = document.cookie
                 .split('; ')
                 .find((cookie) => cookie.startsWith('XSRF-TOKEN='))
-                ?.split('=').slice(1).join('=');
+                ?.split('=')
+                .slice(1)
+                .join('=');
             const response = await fetch('/ai/posts/generate', {
                 method: 'POST',
                 credentials: 'same-origin',
