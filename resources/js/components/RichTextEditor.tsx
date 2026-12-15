@@ -20,12 +20,23 @@ interface RichTextEditorProps {
 
 const sanitize = (value: string) =>
     DOMPurify.sanitize(value, {
-        ADD_TAGS: ['iframe', 'video', 'source'],
+        ADD_TAGS: ['iframe', 'video', 'audio', 'source'],
         ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'loading', 'controls', 'poster', 'download'],
         ADD_DATA_URI_TAGS: ['img', 'video', 'audio', 'source'],
     });
 
 const markdownToHtml = (markdown: string) => marked.parse(markdown, { async: false }) as string;
+
+export function generatedTextToHtml(value: string): string {
+    const source = value
+        .trim()
+        .replace(/^```(?:markdown|md|html)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+    const looksLikeHtml = /<\/?[a-z][\s\S]*>/i.test(source);
+
+    return sanitize(looksLikeHtml ? source : markdownToHtml(source));
+}
 
 function htmlToMarkdown(html: string): string {
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -78,6 +89,10 @@ export default function RichTextEditor({
     const [mode, setMode] = useState<EditorMode>('rich');
     const [source, setSource] = useState(initialValue);
     const [value, setValue] = useState(() => sanitize(initialValue));
+    const [aiPrompt, setAiPrompt] = useState('');
+    const [aiMode, setAiMode] = useState(false);
+    const [aiGenerating, setAiGenerating] = useState(false);
+    const [aiError, setAiError] = useState<string | null>(null);
     const fileInput = useRef<HTMLInputElement>(null);
     const editor = useEditor({
         extensions: [
@@ -155,6 +170,55 @@ export default function RichTextEditor({
         reader.readAsDataURL(file);
     }
 
+    async function generateWithAi() {
+        const prompt = aiPrompt.trim();
+        if (prompt.length < 3) {
+            setAiError('Tell the AI what you want to write in at least 3 characters.');
+            return;
+        }
+
+        setAiGenerating(true);
+        setAiError(null);
+
+        try {
+            const xsrfCookie = document.cookie
+                .split('; ')
+                .find((cookie) => cookie.startsWith('XSRF-TOKEN='))
+                ?.split('=').slice(1).join('=');
+            const response = await fetch('/ai/posts/generate', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    ...(xsrfCookie ? { 'X-XSRF-TOKEN': decodeURIComponent(xsrfCookie) } : {}),
+                },
+                body: JSON.stringify({ prompt }),
+            });
+            const payload = (await response.json()) as { content?: string; message?: string };
+
+            if (!response.ok || !payload.content) {
+                throw new Error(payload.message ?? 'The AI could not generate content right now.');
+            }
+
+            if (mode !== 'rich' && editor) {
+                const currentHtml = mode === 'markdown' ? markdownToHtml(source) : sanitize(source);
+                editor.commands.setContent(sanitize(currentHtml));
+            }
+
+            const generatedHtml = generatedTextToHtml(payload.content);
+            editor?.chain().focus().insertContent(generatedHtml).run();
+            if (editor) setValue(sanitize(editor.getHTML()));
+            setMode('rich');
+            setAiPrompt('');
+        } catch (error) {
+            setAiError(error instanceof Error ? error.message : 'The AI could not generate content right now.');
+        } finally {
+            setAiGenerating(false);
+        }
+    }
+
     const toolbarButton = (label: string, action: () => void, active = false) => (
         <button type="button" onClick={action} className={`editor-button ${active ? 'editor-button-active' : ''}`}>
             {label}
@@ -175,7 +239,51 @@ export default function RichTextEditor({
                         {item === 'rich' ? 'Visual' : item === 'markdown' ? 'Markdown' : 'HTML'}
                     </button>
                 ))}
+                <button
+                    type="button"
+                    onClick={() => {
+                        setAiMode((open) => !open);
+                        setAiError(null);
+                    }}
+                    className={`rich-editor-ai-tab ${aiMode ? 'active' : ''}`}
+                >
+                    ✦ Generate with AI
+                </button>
             </div>
+
+            {aiMode && (
+                <div className="rich-editor-ai-panel">
+                    <label htmlFor={`${name}-ai-prompt`} className="rich-editor-ai-label">
+                        What should this post be about?
+                    </label>
+                    <textarea
+                        id={`${name}-ai-prompt`}
+                        value={aiPrompt}
+                        onChange={(event) => {
+                            setAiPrompt(event.target.value);
+                            setAiError(null);
+                        }}
+                        className="rich-editor-ai-prompt"
+                        rows={3}
+                        maxLength={2000}
+                        placeholder="Example: Explain how Rust ownership helps prevent memory bugs, for beginner developers."
+                    />
+                    <div className="rich-editor-ai-actions">
+                        <span className="rich-editor-ai-hint">
+                            The generated content will be inserted at the cursor.
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => void generateWithAi()}
+                            disabled={aiGenerating || !editor}
+                            className="editor-button editor-button-ai"
+                        >
+                            {aiGenerating ? 'Generating…' : 'Generate content'}
+                        </button>
+                    </div>
+                    {aiError && <p className="rich-editor-ai-error">{aiError}</p>}
+                </div>
+            )}
 
             {mode === 'rich' ? (
                 <>
