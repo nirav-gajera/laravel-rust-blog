@@ -112,9 +112,9 @@ export const WARM_BLOG_THEME: Theme = {
             'rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#57534E] transition duration-150 hover:bg-[#EDE4D5]/70 hover:text-[#1C1917] active:bg-[#E5DAC7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]',
         navItemActive:
             'rounded-lg bg-[#EDE4D5] px-3 py-1.5 text-[13px] font-semibold text-[#92400E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]',
-        card: 'rounded-xl border border-[#E7DFD3] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]',
+        card: 'rounded-xl border border-[#E7DFD3] bg-white shadow-md',
         cardInteractive:
-            'group block rounded-xl border border-[#E7DFD3] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)] transition duration-150 hover:border-[#C28E5C] hover:shadow-[0_6px_18px_rgba(180,83,9,0.08)] active:scale-[0.998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]',
+            'group block rounded-xl border border-[#E7DFD3] bg-white shadow-md transition duration-150 hover:border-[#C28E5C] hover:shadow-[0_6px_18px_rgba(180,83,9,0.08)] active:scale-[0.998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]',
         brandBadge:
             'flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#D97706] to-[#9A3412] text-[12px] font-bold text-white shadow-xs',
         avatar: 'flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[12px] font-semibold text-amber-900 ring-1 ring-inset ring-amber-300',
@@ -177,9 +177,9 @@ export const BLUE_THEME: Theme = {
             'rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#6B7280] transition duration-150 hover:bg-[#E5E7EB]/70 hover:text-[#111827] active:bg-[#D1D5DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
         navItemActive:
             'rounded-lg bg-[#E5E7EB] px-3 py-1.5 text-[13px] font-semibold text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
-        card: 'rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]',
+        card: 'rounded-xl border border-[#E5E7EB] bg-white shadow-md',
         cardInteractive:
-            'group block rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition duration-150 hover:border-[#9CA3AF] hover:shadow-[0_6px_18px_rgba(59,130,246,0.08)] active:scale-[0.998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
+            'group block rounded-xl border border-[#E5E7EB] bg-white shadow-md transition duration-150 hover:border-[#9CA3AF] hover:shadow-[0_6px_18px_rgba(59,130,246,0.08)] active:scale-[0.998] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]',
         brandBadge:
             'flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#1E40AF] text-[12px] font-bold text-white shadow-xs',
         avatar: 'flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[12px] font-semibold text-blue-900 ring-1 ring-inset ring-blue-300',

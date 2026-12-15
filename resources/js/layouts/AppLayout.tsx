@@ -110,7 +110,7 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
                 </div>
             </header>
 
-            <main className={`mx-auto w-full ${narrow ? 'max-w-3xl' : 'max-w-5xl'} flex-1 ${theme.spacing.pagePad}`}>
+            <main className={`mx-auto w-full ${narrow ? 'max-w-5xl' : 'max-w-5xl'} flex-1 ${theme.spacing.pagePad}`}>
                 {banner && (
                     <div
                         className={`mb-6 flex items-center justify-between rounded-lg border ${theme.colors.successBorder} ${theme.colors.successBg} px-4 py-3 text-[13px] font-medium ${theme.colors.successText}`}

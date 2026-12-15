@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, dashboard, post_comments, posts, welcome};
+use crate::http::handlers::{ai, auth, dashboard, post_comments, posts, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -17,6 +17,7 @@ pub fn routes(route: &mut Router) {
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", auth::logout);
         route.get("/dashboard", dashboard::show);
+        route.post("/ai/posts/generate", ai::generate);
 
         route.get("/posts/create", posts::create);
         route.post("/posts", posts::store);

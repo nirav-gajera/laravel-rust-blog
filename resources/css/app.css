@@ -29,14 +29,12 @@ body {
     color: var(--text-primary);
     color-scheme: light;
 }
-
 .rich-editor {
     overflow: hidden;
     border: 1px solid #d6cbb9;
     border-radius: 0.5rem;
-    background: white;
+    background: #fff;
 }
-
 .rich-editor-tabs,
 .rich-editor-toolbar {
     display: flex;
@@ -45,7 +43,6 @@ body {
     border-bottom: 1px solid #e7dfd3;
     padding: 0.5rem;
 }
-
 .rich-editor-tabs button,
 .editor-button {
     border-radius: 0.35rem;
@@ -54,7 +51,6 @@ body {
     font-size: 0.75rem;
     font-weight: 600;
 }
-
 .rich-editor-tabs button:hover,
 .rich-editor-tabs button.active,
 .editor-button:hover,
@@ -62,14 +58,73 @@ body {
     background: #f3ede2;
     color: #92400e;
 }
-
+.rich-editor-ai-tab {
+    margin-left: auto;
+    color: #7c3aed;
+}
+.rich-editor-ai-tab:hover,
+.rich-editor-ai-tab.active {
+    background: #f3e8ff;
+    color: #6d28d9;
+}
+.rich-editor-ai-panel {
+    border-bottom: 1px solid #e7dfd3;
+    background: #fffbeb;
+    padding: 0.75rem;
+}
+.rich-editor-ai-label {
+    display: block;
+    color: #44403c;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.rich-editor-ai-prompt {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #d6cbb9;
+    border-radius: 0.4rem;
+    background: #fff;
+    margin-top: 0.4rem;
+    padding: 0.6rem;
+    color: #1c1917;
+    font-size: 0.8rem;
+    outline: none;
+}
+.rich-editor-ai-prompt:focus {
+    border-color: #b45309;
+    box-shadow: 0 0 0 2px rgb(217 119 6 / 20%);
+}
+.rich-editor-ai-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+.rich-editor-ai-hint {
+    color: #78716c;
+    font-size: 0.7rem;
+}
+.editor-button-ai {
+    background: #7c3aed;
+    color: #fff;
+}
+.editor-button-ai:hover {
+    background: #6d28d9;
+    color: #fff;
+}
+.rich-editor-ai-error {
+    margin-top: 0.4rem;
+    color: #be123c;
+    font-size: 0.75rem;
+}
 .rich-editor-content .tiptap,
 .rich-editor-source {
     min-height: 15rem;
     padding: 0.9rem;
     outline: none;
 }
-
 .rich-editor-source {
     display: block;
     width: 100%;
@@ -78,7 +133,6 @@ body {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.85rem;
 }
-
 .rich-editor-content .tiptap > * + *,
 .post-content > * + * {
     margin-top: 1rem;
@@ -139,12 +193,10 @@ body {
     color: #78716c;
     font-size: 0.7rem;
 }
-
 .post-preview {
     max-height: 10rem;
     overflow: hidden;
 }
-
 .post-preview img,
 .post-preview video,
 .post-preview iframe {
