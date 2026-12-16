@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 
 import { useTheme } from '../theme';
 import type { SharedProps } from '../types';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 interface AppLayoutProps {
     title?: string;
@@ -15,6 +16,7 @@ interface AppLayoutProps {
 export default function AppLayout({ title, subtitle, actions, narrow = false, children }: AppLayoutProps) {
     const theme = useTheme();
     const page = usePage<SharedProps>();
+    const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
     const user = page.props.auth?.user ?? null;
     const toast = typeof page.flash?.toast === 'string' ? page.flash.toast : null;
@@ -28,6 +30,7 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
     }
 
     function handleLogout() {
+        setLogoutModalOpen(false);
         router.post('/logout');
     }
 
@@ -92,7 +95,11 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
                                     <span className={theme.controls.avatar}>{user.name.slice(0, 1).toUpperCase()}</span>
                                     <span className="max-w-30 truncate">{user.name}</span>
                                 </Link>
-                                <button type="button" onClick={handleLogout} className={theme.controls.buttonGhost}>
+                                <button
+                                    type="button"
+                                    onClick={() => setLogoutModalOpen(true)}
+                                    className={theme.controls.buttonGhost}
+                                >
                                     Sign out
                                 </button>
                             </>
@@ -154,6 +161,15 @@ export default function AppLayout({ title, subtitle, actions, narrow = false, ch
                     </div>
                 </div>
             </footer>
+
+            <ConfirmationModal
+                open={logoutModalOpen}
+                title="Sign out?"
+                message="You will need to sign in again to manage your stories and comments."
+                confirmLabel="Sign out"
+                onConfirm={handleLogout}
+                onCancel={() => setLogoutModalOpen(false)}
+            />
         </div>
     );
 }

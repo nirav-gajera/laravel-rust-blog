@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
 
 import AppLayout from '../layouts/AppLayout';
 import { useTheme } from '../theme';
 import type { Post } from '../types';
 import PostBody from '../components/PostBody';
+import ConfirmationModal from '../components/ConfirmationModal';
 
 interface DashboardProps {
     posts: Post[];
@@ -16,11 +18,17 @@ interface DashboardProps {
 
 export default function Dashboard({ posts, stats }: DashboardProps) {
     const theme = useTheme();
+    const [postToDelete, setPostToDelete] = useState<Post | null>(null);
 
     function handleDelete(post: Post) {
-        if (confirm(`Delete "${post.title}"?`)) {
-            router.delete(`/posts/${post.id}`);
-        }
+        setPostToDelete(post);
+    }
+
+    function confirmDelete() {
+        if (!postToDelete) return;
+        const postId = postToDelete.id;
+        setPostToDelete(null);
+        router.delete(`/posts/${postId}`);
     }
 
     return (
@@ -91,6 +99,19 @@ export default function Dashboard({ posts, stats }: DashboardProps) {
                     ))}
                 </div>
             )}
+
+            <ConfirmationModal
+                open={postToDelete !== null}
+                title="Delete this story?"
+                message={
+                    postToDelete
+                        ? `"${postToDelete.title}" will be permanently deleted. This action cannot be undone.`
+                        : ''
+                }
+                confirmLabel="Delete story"
+                onConfirm={confirmDelete}
+                onCancel={() => setPostToDelete(null)}
+            />
         </AppLayout>
     );
 }
