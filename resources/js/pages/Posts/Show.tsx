@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Form, Link, router, usePage } from '@inertiajs/react';
 
 import AppLayout from '../../layouts/AppLayout';
@@ -5,6 +6,7 @@ import { useTheme } from '../../theme';
 import type { Comment, Post, SharedProps } from '../../types';
 import { formatDateTime, readingMinutes } from '../../utils/post';
 import PostBody from '../../components/PostBody';
+import ConfirmationModal from '../../components/ConfirmationModal';
 
 interface ShowProps {
     post: Post;
@@ -14,14 +16,18 @@ interface ShowProps {
 
 export default function Show({ post, comments, canEdit }: ShowProps) {
     const theme = useTheme();
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
     const { props } = usePage<SharedProps>();
     const currentUser = props.auth?.user ?? null;
     const redirectParam = encodeURIComponent(`/posts/${post.id}`);
 
     function handleDelete() {
-        if (confirm(`Delete "${post.title}"?`)) {
-            router.delete(`/posts/${post.id}`);
-        }
+        setDeleteModalOpen(true);
+    }
+
+    function confirmDelete() {
+        setDeleteModalOpen(false);
+        router.delete(`/posts/${post.id}`);
     }
 
     function handleDeleteComment(comment: Comment) {
@@ -213,6 +219,15 @@ export default function Show({ post, comments, canEdit }: ShowProps) {
                     </div>
                 )}
             </section>
+
+            <ConfirmationModal
+                open={deleteModalOpen}
+                title="Delete this story?"
+                message={`"${post.title}" will be permanently deleted. This action cannot be undone.`}
+                confirmLabel="Delete story"
+                onConfirm={confirmDelete}
+                onCancel={() => setDeleteModalOpen(false)}
+            />
         </AppLayout>
     );
 }

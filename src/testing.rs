@@ -7,6 +7,11 @@ pub fn create() -> Application {
 }
 
 pub fn configure() -> ApplicationBuilder {
+    let test_base_path = env!("CARGO_MANIFEST_DIR").split_once(':').map_or_else(
+        || env!("CARGO_MANIFEST_DIR").replace('\\', "/"),
+        |(_, path)| path.replace('\\', "/"),
+    );
+
     crate::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
@@ -15,6 +20,8 @@ pub fn configure() -> ApplicationBuilder {
             ("BCRYPT_ROUNDS", "4"),
             ("BROADCAST_CONNECTION", "discard"),
             ("CACHE_STORE", "memory"),
+            ("DB_CONNECTION", "sqlite"),
+            ("DATABASE_URL", "sqlite://storage/app/database.sqlite?mode=rwc"),
             ("FEATURE_STORE", "memory"),
             ("INERTIA_SSR", "false"),
             ("MAIL_MAILER", "log"),
@@ -25,5 +32,6 @@ pub fn configure() -> ApplicationBuilder {
             ("SMS_SENDER", "log"),
             ("WORKFLOW_STORE", "memory"),
         ])
+        .with_env("APP_BASE_PATH", test_base_path)
         .refresh_database()
 }
